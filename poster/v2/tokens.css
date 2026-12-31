@@ -1,0 +1,114 @@
+/* ASBG MYU design language v2 — shared tokens and components.
+   Every poster sets --w, --h, --m (module) and --s (type scale) on .poster. */
+
+@font-face { font-family: "Source Code Pro"; src: url("../fonts/SourceCodePro-Regular.ttf"); font-weight: 400; }
+@font-face { font-family: "Source Code Pro"; src: url("../fonts/SourceCodePro-Bold.ttf"); font-weight: 700; }
+
+:root {
+  /* surfaces (green-tinted neutrals, never pure black) */
+  --bg: #0F1517;
+  --bg-deep: #0A0F10;
+  --surface-1: #151D1F;
+  --surface-2: #1B2527;
+  /* lines */
+  --line-cell: #2A3735;
+  --line-divider: #44524F;
+  --texture: rgba(68, 90, 87, 0.30);
+  /* text (all pass WCAG AA 4.5:1 on every surface) */
+  --text-1: #F2F5F4;
+  --text-2: #B3BFBC;
+  --text-3: #8C9A97;
+  /* signal */
+  --mint: #1EE37B;
+  --mint-600: #19C26A;
+  --teal: #14B8A6;
+  --ink: #0A0F10;            /* the only text colour allowed on mint */
+  --grad: linear-gradient(135deg, #1EE37B 0%, #14B8A6 100%);
+  --glow: 0 0 48px rgba(30, 227, 123, 0.30);
+  /* type */
+  --font-sans: "Noto Sans", sans-serif;
+  --font-mono: "Source Code Pro", monospace;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: #000; }
+
+.poster {
+  position: relative; overflow: hidden;
+  width: var(--w); height: var(--h);
+  background: var(--bg); color: var(--text-1);
+  font-family: var(--font-sans);
+}
+.poster.deep { background: var(--bg-deep); }
+.abs { position: absolute; }
+
+/* ---------- atmosphere ---------- */
+.texture {
+  position: absolute; inset: 0;
+  background-image:
+    linear-gradient(var(--texture) 1px, transparent 1px),
+    linear-gradient(90deg, var(--texture) 1px, transparent 1px);
+  background-size: calc(var(--m) / 2) calc(var(--m) / 2);
+  background-position: -0.5px -0.5px;
+  -webkit-mask-image: radial-gradient(ellipse 80% 80% at var(--tx, 70%) var(--ty, 40%), #000 20%, transparent 100%);
+}
+.glow {
+  position: absolute; border-radius: 50%;
+  background: radial-gradient(circle, rgba(30,227,123,0.16) 0%, rgba(30,227,123,0.05) 35%, transparent 62%);
+}
+
+/* ---------- cells (drawn by cells.js on the module grid) ---------- */
+.cells { position: absolute; inset: 0; }
+.cell { position: absolute; }
+.cell.o { border: 1.5px solid var(--line-cell); }
+.cell.mint { background: var(--mint); }
+.cell.mint-600 { background: var(--mint-600); }
+.cell.teal { background: var(--teal); }
+.cell.grad { background: var(--grad); }
+.cell.surface { background: var(--surface-1); }
+
+/* ---------- type: three levels per poster, each ~1.6x the next ---------- */
+.t-display { font-size: calc(128px * var(--s)); font-weight: 800; line-height: 0.95; letter-spacing: -0.03em; }
+.t-title   { font-size: calc(80px * var(--s));  font-weight: 700; line-height: 1.0;  letter-spacing: -0.02em; }
+.t-heading { font-size: calc(48px * var(--s));  font-weight: 700; line-height: 1.12; letter-spacing: -0.01em; }
+.t-body    { font-size: calc(30px * var(--s));  font-weight: 400; line-height: 1.4;  color: var(--text-2); }
+.t-label   { font-size: calc(24px * var(--s));  font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-2); }
+.t-mono    { font-family: var(--font-mono); letter-spacing: 0; }
+.hl { color: var(--mint); text-shadow: var(--glow); }
+.strong { color: var(--text-1); font-weight: 600; }
+
+.eyebrow { display: flex; align-items: center; gap: calc(16px * var(--s)); }
+.eyebrow::before { content: ""; width: calc(6px * var(--s)); height: 1.25em; background: var(--mint); border-radius: 2px; flex: none; }
+.eyebrow.center { justify-content: center; }
+.eyebrow.center::before { display: none; }
+
+/* ---------- logo lockup ---------- */
+.lockup { display: flex; align-items: center; gap: calc(28px * var(--s)); }
+.lockup .aws { width: calc(92px * var(--s)); height: auto; }
+.lockup .vbar { width: 1.5px; height: calc(56px * var(--s)); background: var(--line-divider); }
+.lockup .mark { width: calc(56px * var(--s)); height: calc(56px * var(--s)); }
+.lockup .org { font-size: calc(19px * var(--s)); font-weight: 500; letter-spacing: 0.12em; line-height: 1.25; text-transform: uppercase; }
+.lockup .org span { display: block; color: var(--mint); margin-top: 2px; }
+
+/* ---------- check list ---------- */
+.checks { display: flex; flex-direction: column; gap: calc(22px * var(--s)); }
+.checks.row { flex-direction: row; align-items: center; gap: 0; }
+.checks.row .check + .check { border-left: 1.5px solid var(--line-divider); margin-left: calc(32px * var(--s)); padding-left: calc(32px * var(--s)); }
+.check { display: flex; align-items: center; gap: calc(16px * var(--s)); font-size: calc(26px * var(--s)); font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; white-space: nowrap; }
+.check i { width: calc(40px * var(--s)); height: calc(40px * var(--s)); border-radius: 50%; background: var(--mint); display: grid; place-items: center; flex: none; }
+.check i::after { content: ""; width: calc(9px * var(--s)); height: calc(17px * var(--s)); border: solid var(--ink); border-width: 0 calc(4px * var(--s)) calc(4px * var(--s)) 0; transform: translateY(-12%) rotate(45deg); }
+
+/* ---------- pill ---------- */
+.pill { display: inline-flex; align-items: center; gap: calc(18px * var(--s)); padding: calc(16px * var(--s)) calc(32px * var(--s)); border: 2px solid var(--text-1); border-radius: 999px; font-size: calc(24px * var(--s)); font-weight: 600; letter-spacing: 0.16em; text-transform: uppercase; white-space: nowrap; }
+.pill .sep { width: 1.5px; height: 1.1em; background: var(--line-divider); }
+
+/* ---------- meta strip: the "data" voice, always mono ---------- */
+.meta { display: flex; gap: calc(48px * var(--s)); padding: calc(22px * var(--s)) 0; border-top: 1.5px solid var(--line-divider); border-bottom: 1.5px solid var(--line-divider); }
+.meta > div { display: flex; flex-direction: column; gap: calc(8px * var(--s)); }
+.meta .k { font-family: var(--font-mono); font-size: calc(24px * var(--s)); color: var(--text-3); text-transform: uppercase; letter-spacing: 0.1em; }
+.meta .v { font-family: var(--font-mono); font-size: calc(30px * var(--s)); font-weight: 700; color: var(--text-1); white-space: nowrap; }
+
+/* ---------- CTA block: the only big mint surface with text ---------- */
+.cta { display: flex; align-items: center; justify-content: space-between; background: var(--mint); color: var(--ink); padding: 0 calc(36px * var(--s)); height: calc(96px * var(--s)); }
+.cta b { font-size: calc(36px * var(--s)); font-weight: 800; letter-spacing: -0.01em; }
+.cta span { font-family: var(--font-mono); font-size: calc(28px * var(--s)); font-weight: 700; }
