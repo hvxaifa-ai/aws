@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="brand.css">
+<style>
+  /* CHEEZIOUS PROMOTIONAL STANDEE, 24 x 60 in roll-up (2:5), reusable, no event details.
+     Scale: 50 CSS px = 1 inch. Canvas includes 0.25 in bleed on every side:
+     canvas 1225 x 3025 px = 24.5 x 60.5 in; trim box starts at (12.5, 12.5) and is 1200 x 3000.
+     All positions below are written as trim coordinates + var(--b).
+     Safe area: 75 px (1.5 in) from trim sides, below trim y 120 (top rail),
+     above trim y 2780 (roll-up base hides roughly the bottom 4 in). */
+  .poster { position: relative; overflow: hidden; width: 1225px; height: 3025px; --b: 12.5px;
+            background: var(--cz-yellow); font-family: var(--font-sans); color: var(--cz-brown); }
+
+  /* yellow field: soft light behind the logo, like the app store creatives */
+  .light { position: absolute; left: calc(var(--b) - 400px); top: calc(var(--b) - 260px); width: 2000px; height: 1900px;
+           background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 244, 150, 0.95) 0%, rgba(255, 233, 74, 0.55) 40%, rgba(254, 220, 0, 0) 72%); }
+  .contours { position: absolute; inset: 0; }
+
+  /* the melted-cheese wave into the white footer */
+  .wave { position: absolute; inset: 0; }
+
+  /* --- TOP: the official logo, big --- */
+  .logo { left: calc(var(--b) + 132px); top: calc(var(--b) + 150px); width: 936px; height: 740px; }
+  .logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  /* --- MIDDLE: the brand line --- */
+  .line { left: calc(var(--b) + 75px); right: calc(var(--b) + 75px); top: calc(var(--b) + 968px); text-align: center;
+          font-family: var(--font-display); color: var(--cz-brown); line-height: 0.9; }
+  .line .l1 { font-size: 128px; font-weight: 600; letter-spacing: -0.01em; }
+  .line .l2 { font-size: 252px; font-weight: 700; letter-spacing: -0.02em; margin-top: 6px; color: #fff;
+              /* outline + drop built from solid shadows: prints as real text, not Type 3 glyphs */
+              text-shadow: 8.5px 0.0px 0 var(--cz-brown), 8.2px 2.2px 0 var(--cz-brown), 7.4px 4.2px 0 var(--cz-brown), 6.0px 6.0px 0 var(--cz-brown), 4.3px 7.4px 0 var(--cz-brown), 2.2px 8.2px 0 var(--cz-brown), 0.0px 8.5px 0 var(--cz-brown), -2.2px 8.2px 0 var(--cz-brown), -4.2px 7.4px 0 var(--cz-brown), -6.0px 6.0px 0 var(--cz-brown), -7.4px 4.2px 0 var(--cz-brown), -8.2px 2.2px 0 var(--cz-brown), -8.5px 0.0px 0 var(--cz-brown), -8.2px -2.2px 0 var(--cz-brown), -7.4px -4.2px 0 var(--cz-brown), -6.0px -6.0px 0 var(--cz-brown), -4.3px -7.4px 0 var(--cz-brown), -2.2px -8.2px 0 var(--cz-brown), -0.0px -8.5px 0 var(--cz-brown), 2.2px -8.2px 0 var(--cz-brown), 4.3px -7.4px 0 var(--cz-brown), 6.0px -6.0px 0 var(--cz-brown), 7.4px -4.3px 0 var(--cz-brown), 8.2px -2.2px 0 var(--cz-brown), 0.0px 23.5px 0 var(--cz-brown), -2.2px 23.2px 0 var(--cz-brown), -4.2px 22.4px 0 var(--cz-brown), -6.0px 21.0px 0 var(--cz-brown), -7.4px 19.2px 0 var(--cz-brown), -8.2px 17.2px 0 var(--cz-brown), -8.5px 15.0px 0 var(--cz-brown), -8.2px 12.8px 0 var(--cz-brown), -7.4px 10.8px 0 var(--cz-brown), -6.0px 9.0px 0 var(--cz-brown), -4.3px 7.6px 0 var(--cz-brown), -2.2px 6.8px 0 var(--cz-brown), -0.0px 6.5px 0 var(--cz-brown); }
+  .line .l3 { font-size: 224px; font-weight: 700; letter-spacing: -0.02em; margin-top: 4px; position: relative; display: inline-block; }
+  .line .spark { position: absolute; fill: #fff; stroke: var(--cz-brown); stroke-width: 2.5px; overflow: visible; }
+  .line .s1 { width: 70px; height: 70px; left: 40px; top: 150px; }
+  .line .s2 { width: 46px; height: 46px; right: 40px; top: 70px; }
+  .line svg.squiggle { position: absolute; left: 2%; right: 2%; width: 96%; bottom: -60px; height: 50px; overflow: visible; }
+
+  /* --- BOTTOM: how to order --- */
+  .app { left: calc(var(--b) + 75px); right: calc(var(--b) + 75px); top: calc(var(--b) + 2000px); height: 420px;
+         display: flex; align-items: center; gap: 50px; }
+  .qr { width: 420px; height: 420px; flex: none; background: #fff; border: 10px solid var(--cz-brown); border-radius: 36px; padding: 10px; }
+  .qr img { display: block; width: 100%; height: 100%; }
+  .app .say { display: flex; flex-direction: column; gap: 14px; }
+  .app .k { font-weight: 800; font-size: 40px; letter-spacing: 0.08em; text-transform: uppercase; color: var(--cz-orange); }
+  .app .v { font-weight: 900; font-size: 84px; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase; }
+  .app .tap { font-family: var(--font-display); font-weight: 600; font-size: 44px; margin-top: 12px; }
+
+  .call { left: calc(var(--b) + 75px); right: calc(var(--b) + 75px); top: calc(var(--b) + 2486px); height: 160px;
+          background: var(--cz-brown); color: var(--cz-yellow); border-radius: 80px;
+          display: flex; align-items: center; gap: 34px; padding: 0 56px 0 22px; }
+  .call .ic { width: 116px; height: 116px; border-radius: 50%; background: var(--cz-yellow); color: var(--cz-brown); flex: none;
+              display: grid; place-items: center; }
+  .call .ic svg { width: 66px; height: 66px; }
+  .call .t { display: flex; flex-direction: column; gap: 6px; }
+  .call .k { font-weight: 800; font-size: 34px; letter-spacing: 0.12em; text-transform: uppercase; }
+  .call .v { font-weight: 800; font-size: 78px; line-height: 1; letter-spacing: 0.01em; white-space: nowrap; color: #fff; }
+
+  .links { left: calc(var(--b) + 75px); right: calc(var(--b) + 75px); top: calc(var(--b) + 2690px);
+           display: flex; justify-content: space-between; }
+  .links > div { display: flex; align-items: center; gap: 22px; }
+  .links .ic { width: 84px; height: 84px; border-radius: 50%; background: var(--cz-orange); color: #fff; display: grid; place-items: center; flex: none; }
+  .links .ic svg { width: 50px; height: 50px; }
+  .links .t { display: flex; flex-direction: column; gap: 4px; }
+  .links .k { font-weight: 800; font-size: 25px; letter-spacing: 0.12em; text-transform: uppercase; color: var(--cz-orange); }
+  .links .v { font-weight: 800; font-size: 40px; white-space: nowrap; }
+</style>
+</head>
+<body>
+<div class="poster">
+  <div class="light"></div>
+  <svg class="contours" viewBox="0 0 1225 3025" preserveAspectRatio="none" aria-hidden="true">
+    <g fill="none" stroke="#E9B800" stroke-opacity="0.32" stroke-width="2.5">
+      <path d="M-20 260 C 180 200, 300 330, 520 270 S 900 160, 1250 250"/>
+      <path d="M-20 320 C 170 260, 310 400, 530 330 S 900 230, 1250 320"/>
+      <path d="M-20 1660 C 200 1600, 360 1740, 600 1680 S 980 1580, 1250 1650"/>
+      <path d="M-20 1720 C 210 1660, 370 1800, 610 1740 S 990 1640, 1250 1710"/>
+      <path d="M-20 1780 C 220 1720, 380 1860, 620 1800 S 1000 1700, 1250 1770"/>
+    </g>
+  </svg>
+  <svg class="wave" viewBox="0 0 1225 3025" preserveAspectRatio="none" aria-hidden="true">
+    <!-- orange layer peeking above the white: the edge of the melted cheese -->
+    <path fill="#F15B25" d="M0 1810 C 120 1760, 200 1865, 330 1840 C 450 1818, 470 1920, 600 1900 C 740 1878, 760 1790, 900 1810 C 1030 1828, 1090 1900, 1225 1850 L1225 3025 L0 3025 Z"/>
+    <path fill="#FFFFFF" d="M0 1850 C 120 1800, 200 1905, 330 1880 C 450 1858, 470 1960, 600 1940 C 740 1918, 760 1830, 900 1850 C 1030 1868, 1090 1940, 1225 1890 L1225 3025 L0 3025 Z"/>
+  </svg>
+
+  <div class="abs logo"><img src="../assets/cheezious-logo-web.svg" alt="Cheezious"></div>
+
+  <div class="abs line">
+    <svg class="spark s1" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 C 22 14, 26 18, 40 20 C 26 22, 22 26, 20 40 C 18 26, 14 22, 0 20 C 14 18, 18 14, 20 0 Z"/></svg>
+    <svg class="spark s2" viewBox="0 0 40 40" aria-hidden="true"><path d="M20 0 C 22 14, 26 18, 40 20 C 26 22, 22 26, 20 40 C 18 26, 14 22, 0 20 C 14 18, 18 14, 20 0 Z"/></svg>
+    <div class="l1">spreading</div>
+    <div class="l2">cheezy</div>
+    <div class="l3">khushiyan
+      <svg class="squiggle" viewBox="0 0 400 50" preserveAspectRatio="none" aria-hidden="true">
+        <path d="M6 30 C 40 8, 70 48, 104 26 S 168 6, 202 28 S 268 48, 302 26 S 362 8, 394 26" fill="none" stroke="#F15B25" stroke-width="12" stroke-linecap="round"/>
+      </svg>
+    </div>
+  </div>
+
+  <div class="abs app">
+    <div class="qr"><img id="qr" src="qr-cheezious-app.svg" alt="QR code to cheezious.com/app"></div>
+    <div class="say">
+      <div class="k">Scan to</div>
+      <div class="v">Download<br>the app</div>
+      <div class="tap">Cheezious, just a tap away</div>
+    </div>
+  </div>
+
+  <div class="abs call">
+    <div class="ic"><!-- Material Icons "call", Apache License 2.0 -->
+      <svg viewBox="0 0 24 24" fill="currentColor"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+    </div>
+    <div class="t"><span class="k">Call to order</span><span class="v">051 111 44 66 99</span></div>
+  </div>
+
+  <div class="abs links">
+    <div>
+      <div class="ic"><!-- Material Icons "language", Apache License 2.0 -->
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M11.99 2C6.47 2 2 6.48 2 12s4.47 10 9.99 10C17.52 22 22 17.52 22 12S17.52 2 11.99 2zm6.93 6h-2.95c-.32-1.25-.78-2.45-1.38-3.56 1.84.63 3.37 1.91 4.33 3.56zM12 4.04c.83 1.2 1.48 2.53 1.91 3.96h-3.82c.43-1.43 1.08-2.76 1.91-3.96zM4.26 14C4.1 13.36 4 12.69 4 12s.1-1.36.26-2h3.38c-.08.66-.14 1.32-.14 2 0 .68.06 1.34.14 2H4.26zm.82 2h2.95c.32 1.25.78 2.45 1.38 3.56-1.84-.63-3.37-1.9-4.33-3.56zm2.95-8H5.08c.96-1.66 2.49-2.93 4.33-3.56C8.81 5.55 8.35 6.75 8.03 8zM12 19.96c-.83-1.2-1.48-2.53-1.91-3.96h3.82c-.43 1.43-1.08 2.76-1.91 3.96zM14.34 14H9.66c-.09-.66-.16-1.32-.16-2 0-.68.07-1.35.16-2h4.68c.09.65.16 1.32.16 2 0 .68-.07 1.34-.16 2zm.25 5.56c.6-1.11 1.06-2.31 1.38-3.56h2.95c-.96 1.65-2.49 2.93-4.33 3.56zM16.36 14c.08-.66.14-1.32.14-2 0-.68-.06-1.34-.14-2h3.38c.16.64.26 1.31.26 2s-.1 1.36-.26 2h-3.38z"/></svg>
+      </div>
+      <div class="t"><span class="k">Order online</span><span class="v">cheezious.com</span></div>
+    </div>
+    <div>
+      <div class="ic"><!-- Material Icons "alternate_email", Apache License 2.0 -->
+        <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10h5v-2h-5c-4.34 0-8-3.66-8-8s3.66-8 8-8 8 3.66 8 8v1.43c0 .79-.71 1.57-1.5 1.57s-1.5-.78-1.5-1.57V12c0-2.76-2.24-5-5-5s-5 2.24-5 5 2.24 5 5 5c1.38 0 2.64-.56 3.54-1.47.65.89 1.77 1.47 2.96 1.47 1.97 0 3.5-1.6 3.5-3.57V12c0-5.52-4.48-10-10-10zm0 13c-1.66 0-3-1.34-3-3s1.34-3 3-3 3 1.34 3 3-1.34 3-3 3z"/></svg>
+      </div>
+      <div class="t"><span class="k">Instagram</span><span class="v">@cheeziouspakistan</span></div>
+    </div>
+  </div>
+</div>
+</body>
+</html>

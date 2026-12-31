@@ -1,14 +1,17 @@
-// Layout QA. Usage: node check.js <input.html> <width> <height> [story]
+// Layout QA. Usage: node check.js <input.html> <width> <height> [story] [--fonts="Family A,Family B"]
 // Checks every absolutely placed block (.poster > .abs) and fails when:
 //  - two blocks overlap (text ink plus any box with a background or border, e.g. CTA bars, tiles)
 //  - a block sits closer to an edge than 6% of the short side (65 px on 1080 px canvases)
 //  - story mode: a block enters the top 270 px or the bottom 340 px (Instagram UI bands)
-//  - a brand font (Noto Sans, Source Code Pro) is missing and text falls back to another font
+//  - a brand font (default Noto Sans, Source Code Pro; override with --fonts) is missing and text falls back
 const path = require('path');
 const { launch } = require('./lib/browser');
 
 (async () => {
-  const [, , input, w, h, mode] = process.argv;
+  const argv = process.argv.slice(2);
+  const fontArg = argv.find(a => a.startsWith('--fonts='));
+  const FONTS = fontArg ? fontArg.slice(8).split(',').map(f => f.trim()).filter(Boolean) : ['Noto Sans', 'Source Code Pro'];
+  const [input, w, h, mode] = argv.filter(a => !a.startsWith('--'));
   if (!input || !w || !h) {
     console.error('Usage: node check.js <input.html> <width> <height> [story]');
     process.exit(1);
@@ -63,21 +66,22 @@ const { launch } = require('./lib/browser');
   }, { W: +w, H: +h, story: mode === 'story' });
 
   // brand fonts: ask Chromium which installed font actually draws each family
-  await page.evaluate(async () => {
-    await document.fonts.load('700 40px "Source Code Pro"').catch(() => {});
-    for (const [id, font] of [['probe-sans', '800 40px "Noto Sans", sans-serif'], ['probe-mono', '700 40px "Source Code Pro", monospace']]) {
+  await page.evaluate(async fonts => {
+    for (const [i, fam] of fonts.entries()) {
+      await document.fonts.load(`700 40px "${fam}"`).catch(() => {});
       const s = document.createElement('span');
-      s.id = id; s.style.font = font; s.textContent = 'Probe 0123';
+      s.id = 'probe-' + i; s.style.font = `700 40px "${fam}", monospace`; s.textContent = 'Probe 0123';
       document.body.appendChild(s);
     }
     void document.body.offsetHeight; // force layout, then let a frame paint
     await new Promise(r => requestAnimationFrame(() => requestAnimationFrame(r)));
-  });
+  }, FONTS);
   const cdp = await page.context().newCDPSession(page);
   await cdp.send('DOM.enable');
   await cdp.send('CSS.enable');
   const { root } = await cdp.send('DOM.getDocument');
-  for (const [id, want] of [['probe-sans', 'Noto Sans'], ['probe-mono', 'Source Code Pro']]) {
+  for (const [i, want] of FONTS.entries()) {
+    const id = 'probe-' + i;
     const { nodeId } = await cdp.send('DOM.querySelector', { nodeId: root.nodeId, selector: '#' + id });
     let fonts = [];
     for (let attempt = 0; attempt < 10 && !fonts.length; attempt++) {
