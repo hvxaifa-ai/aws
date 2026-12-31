@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  /* Studio mockup of the X-banner standee (supplementary, not for print). 1600 x 2000.
+     The artwork is the trim area of the print PNG, scaled to 560 x 1400 (24 x 60 in at 23.3 px/in). */
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { width: 1600px; height: 2000px; overflow: hidden; font-family: sans-serif;
+         background: linear-gradient(#ECEAE6 0%, #E4E1DC 74%, #CFCAC2 74%, #DAD5CE 100%); }
+  .scene { position: absolute; inset: 0; perspective: 2400px; }
+  .stand { position: absolute; left: 520px; top: 130px; width: 560px; height: 1400px;
+           transform: rotateY(-12deg); transform-origin: 50% 100%; transform-style: preserve-3d; }
+  svg.frame { position: absolute; left: -40px; top: -40px; width: 640px; height: 1700px; overflow: visible; }
+  .art { position: absolute; left: 0; top: 0; width: 560px; height: 1400px; overflow: hidden; box-shadow: 0 8px 18px rgba(0,0,0,0.18); }
+  .art img { position: absolute; left: -5.71px; top: -5.71px; width: 571.4px; height: 1411.4px; }
+  .art::after { content: ""; position: absolute; inset: 0;
+                background: linear-gradient(90deg, rgba(0,0,0,0.08), rgba(255,255,255,0.06) 30%, rgba(0,0,0,0) 60%, rgba(0,0,0,0.10)); }
+  .eyelet { position: absolute; width: 16px; height: 16px; border-radius: 50%; background: radial-gradient(circle, #555 0 3px, #C9CCD0 4px 6px, #8E9297 7px); }
+  .shadow { position: absolute; left: 430px; top: 1700px; width: 820px; height: 80px; border-radius: 50%;
+            background: radial-gradient(ellipse at center, rgba(0,0,0,0.26), rgba(0,0,0,0) 70%); }
+  .note { position: absolute; left: 60px; bottom: 50px; font-size: 24px; color: #8A857D; }
+</style>
+</head>
+<body>
+<div class="scene">
+  <div class="shadow"></div>
+  <div class="stand">
+    <!-- X frame behind the banner: two crossing poles to the corner eyelets, a centre pole and three feet -->
+    <svg class="frame" viewBox="0 0 640 1700" aria-hidden="true">
+      <g stroke="#7E8287" stroke-width="7" stroke-linecap="round" fill="none">
+        <line x1="52" y1="52" x2="588" y2="1428"/>
+        <line x1="588" y1="52" x2="52" y2="1428"/>
+        <line x1="320" y1="740" x2="320" y2="1600"/>
+        <line x1="320" y1="1600" x2="170" y2="1660"/>
+        <line x1="320" y1="1600" x2="470" y2="1660"/>
+        <line x1="320" y1="1600" x2="320" y2="1676"/>
+      </g>
+      <circle cx="320" cy="740" r="12" fill="#6C7076"/>
+    </svg>
+    <div class="art"><img src="cheezious-standee-print-150dpi.png" alt="Cheezious standee artwork"></div>
+    <div class="eyelet" style="left:4px;top:4px"></div>
+    <div class="eyelet" style="right:4px;top:4px"></div>
+    <div class="eyelet" style="left:4px;bottom:4px"></div>
+    <div class="eyelet" style="right:4px;bottom:4px"></div>
+  </div>
+</div>
+<div class="note">Mockup · 24 × 60 in X-banner standee</div>
+</body>
+</html>

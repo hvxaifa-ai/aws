@@ -1,0 +1,26 @@
+/* Cheezious brand tokens for partner artwork made by AWS SBG MYU.
+   Researched from cheezious.com, its app store creatives and the official logo files.
+   This is NOT the ASBG MYU design language: nothing here should be used on our own posts. */
+
+/* Static instances (made from the Google Fonts variable files with fontTools) so print PDFs embed
+   ordinary TrueType fonts instead of Type 3 glyphs. Both families: SIL Open Font License 1.1. */
+@font-face { font-family: "Montserrat"; src: url("../fonts/Montserrat-ExtraBold.ttf"); font-weight: 800; }
+@font-face { font-family: "Montserrat"; src: url("../fonts/Montserrat-Black.ttf"); font-weight: 900; }
+@font-face { font-family: "Fredoka"; src: url("../fonts/Fredoka-SemiBold.ttf"); font-weight: 600; }
+@font-face { font-family: "Fredoka"; src: url("../fonts/Fredoka-Bold.ttf"); font-weight: 700; }
+
+:root {
+  --cz-yellow: #FEDC00;      /* cheezious.com buttons and highlight colour */
+  --cz-yellow-hi: #FFE94A;   /* lighter yellow used in app store creative gradients */
+  --cz-gold: #F6C000;        /* darker yellow for depth in waves */
+  --cz-orange: #F15B25;      /* cheezious.com --primary, app creative ribbons */
+  --cz-brown: #422315;       /* dark brown of the current logo wordmark (cheezious.com vector logo) */
+  --cz-brown-logo: #7E4330;  /* brown of the flat "original" logo file */
+  --cz-white: #FFFFFF;
+  --font-display: "Fredoka", sans-serif;
+  --font-sans: "Montserrat", sans-serif;
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+html, body { background: #777; }
+.abs { position: absolute; }

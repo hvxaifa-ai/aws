@@ -1,12 +1,15 @@
-// Styled QR code for posters. Usage: node make-qr.js "<link>" <out.svg>
-// Style: mint field, ink modules. Finder and alignment patterns are solid so phones lock on
-// fast; data modules are slightly inset squares that echo the poster's grid cells.
+// Styled QR code for posters. Usage: node make-qr.js "<link>" <out.svg> [--fg=#hex] [--bg=#hex] [--inset=0.08]
+// Default style (ASBG MYU): mint field, ink modules. Finder and alignment patterns are solid so
+// phones lock on fast; data modules are slightly inset squares that echo the poster's grid cells.
+// Partner work can pass its own colours, e.g. --fg=#3D2216 --bg=#FFFFFF --inset=0 for plain squares.
 const fs = require('fs');
 const { encode } = require('./encode');
 
-const [, , text, outFile] = process.argv;
+const args = process.argv.slice(2);
+const opt = Object.fromEntries(args.filter(a => a.startsWith('--')).map(a => a.slice(2).split('=')));
+const [text, outFile] = args.filter(a => !a.startsWith('--'));
 if (!text || !outFile) {
-  console.error('Usage: node make-qr.js "<link>" <out.svg>');
+  console.error('Usage: node make-qr.js "<link>" <out.svg> [--fg=#hex] [--bg=#hex] [--inset=0.08]');
   process.exit(1);
 }
 
@@ -15,8 +18,8 @@ const n = rows.length;
 const version = (n - 17) / 4;
 const q = 4;                    // quiet zone, in modules (QR spec minimum)
 const N = n + 2 * q;
-const INSET = 0.08;             // gap on each side of a data module
-const MINT = '#1EE37B', INK = '#0A0F10';
+const INSET = opt.inset !== undefined ? +opt.inset : 0.08;   // gap on each side of a data module
+const MINT = opt.bg || '#1EE37B', INK = opt.fg || '#0A0F10';
 
 const finders = [[0, 0], [0, n - 7], [n - 7, 0]];
 // versions 2-6 have exactly one alignment pattern; its top-left corner sits at (n-9, n-9)
