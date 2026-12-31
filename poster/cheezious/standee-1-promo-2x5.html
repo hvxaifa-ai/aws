@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../v2/tokens.css">
+<script src="../v2/cells.js"></script>
+<script src="../v2/pixel-icons.js"></script>
+<style>
+  /* CHEEZIOUS PROMO STANDEE 2:5 (roll-up), reusable at any event. No event details on purpose.
+     Canvas 1200 x 3000, module 120 px, grid 10 x 25, centred, content column x 150-1050.
+     Roll-up hardware: content stays below y 150 (top rail) and above y 2760 (base cassette).
+     Cells may run into both bands. */
+  .poster { --w: 1200px; --h: 3000px; --m: 120px; --s: 1.25; --tx: 50%; --ty: 46%; }
+  .glow { width: 1600px; height: 1600px; left: -200px; top: 660px; }
+
+  /* small credit at the top: "Official food sponsor of" + our mark and name */
+  .credit { left: 0; right: 0; top: 216px; display: flex; flex-direction: column; align-items: center; }
+  .credit .k { font-size: 24px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-3); }
+  .credit .lockup { margin-top: 30px; gap: 26px; }
+  .credit .lockup .mark { width: 72px; height: 72px; }
+  .credit .lockup .org { font-size: 24px; }
+
+  .hook { left: 120px; right: 120px; top: 560px; text-align: center; }
+  .hook .big { font-size: 136px; font-weight: 800; line-height: 0.95; letter-spacing: -0.03em; white-space: nowrap; }
+  .hook .big .hl { text-shadow: 0 0 54px rgba(30, 227, 123, 0.30); }
+
+  /* the hero: Cheezious logo on white, because it is made for light backgrounds */
+  .tile { left: 150px; top: 930px; width: 900px; height: 900px; background: #FFFFFF; border-radius: 30px;
+          display: grid; place-items: center; padding: 40px; }
+  .tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  /* ways to order: details stack (left) + app QR card (right), equal height */
+  .ways { left: 150px; top: 1950px; width: 500px; height: 452px; display: flex; flex-direction: column;
+          border-top: 1.5px solid var(--line-divider); }
+  .ways > div { flex: 1; display: flex; align-items: center; gap: 26px; border-bottom: 1.5px solid var(--line-divider); }
+  .ways .px-icon { width: 54px; height: 54px; color: var(--mint); flex: none; }
+  .ways .kv { display: flex; flex-direction: column; gap: 8px; }
+  .ways .k { font-family: var(--font-mono); font-size: 25px; color: var(--text-3); letter-spacing: 0.1em; text-transform: uppercase; }
+  .ways .v { font-family: var(--font-mono); font-size: 34px; font-weight: 700; white-space: nowrap; }
+
+  .qr { left: 690px; top: 1950px; width: 360px; height: 452px; background: var(--mint); color: var(--ink); border-radius: 26px;
+        padding: 24px 24px 26px; box-shadow: 0 0 60px rgba(30, 227, 123, 0.18); text-align: center; }
+  .qr img { display: block; width: 312px; height: 312px; }
+  .qr .cap { margin-top: 12px; font-size: 27px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+  .qr .sub { margin-top: 8px; font-size: 22px; font-weight: 600; }
+
+  /* ends with the most direct action: call */
+  .cta { left: 150px; right: 150px; top: 2486px; height: 124px; padding: 0 40px; }
+  .cta b { display: flex; align-items: center; gap: 20px; font-size: 44px; }
+  .cta .px-icon { width: 50px; height: 50px; color: var(--ink); }
+  .cta > span { font-size: 40px; }
+</style>
+</head>
+<body>
+<div class="poster deep">
+  <div class="texture"></div>
+  <div class="glow"></div>
+  <div class="cells"></div>
+
+  <div class="abs credit">
+    <div class="k">Official food sponsor of</div>
+    <div class="lockup">
+      <img class="mark" src="../assets/asbg-myu-mark.svg" alt="">
+      <div class="org">AWS Student<br>Builder Group<span>MYU</span></div>
+    </div>
+  </div>
+
+  <div class="abs hook">
+    <div class="big">Fuelled by<br><span class="hl">Cheezious.</span></div>
+  </div>
+
+  <div class="abs tile">
+    <img src="../assets/cheezious-logo.png" alt="Cheezious">
+  </div>
+
+  <div class="abs ways">
+    <div><span class="px-icon" data-icon="globe"></span><span class="kv"><span class="k">Order online</span><span class="v">cheezious.com</span></span></div>
+    <div><span class="px-icon" data-icon="camera"></span><span class="kv"><span class="k">Instagram</span><span class="v">@cheeziouspakistan</span></span></div>
+    <div><span class="px-icon" data-icon="chat"></span><span class="kv"><span class="k">Facebook</span><span class="v">/Cheezious</span></span></div>
+  </div>
+
+  <div class="abs qr">
+    <img id="qr" src="qr-app.svg" alt="QR code to the Cheezious app">
+    <div class="cap">Get the app</div>
+    <div class="sub">iPhone and Android</div>
+  </div>
+
+  <div class="abs cta"><b><span class="px-icon" data-icon="phone"></span>Call to order</b><span>051 111 44 66 99</span></div>
+</div>
+<script>
+  PixelIcons.render();
+  // top corners: stepped clusters, like the Ignition Day posts
+  Cells.outline(0, 0, 2, 3);
+  Cells.outline(8, 0, 2, 3);
+  Cells.fill(0, 0, 1, 1, 'grad');
+  Cells.fill(1, 1, 1, 1, 'mint-600');
+  Cells.fill(0, 2, 1, 1, 'teal');
+  Cells.fill(9, 0, 1, 1, 'grad');
+  Cells.fill(8, 1, 1, 1, 'mint-600');
+  Cells.fill(9, 2, 1, 1, 'teal');
+  // bottom corners: single cells, mostly behind the roll-up base
+  Cells.outline(0, 23, 2, 2);
+  Cells.outline(8, 23, 2, 2);
+  Cells.fill(0, 24, 1, 1, 'grad');
+  Cells.fill(9, 23, 1, 1, 'teal');
+</script>
+</body>
+</html>

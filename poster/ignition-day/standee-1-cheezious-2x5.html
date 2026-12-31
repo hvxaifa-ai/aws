@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../v2/tokens.css">
+<script src="../v2/cells.js"></script>
+<style>
+  /* STANDEE 2:5 (roll-up). Canvas 1200 x 3000, module 120 px, grid 10 x 25, side margin 120 px.
+     Centred like the flagship. Roll-up hardware: keep content below y 150 (top rail) and
+     above y 2760 (the base cassette hides the bottom few inches). Cells may run into both bands. */
+  .poster { --w: 1200px; --h: 3000px; --m: 120px; --s: 1.25; --tx: 50%; --ty: 44%; }
+  .glow { width: 1500px; height: 1500px; left: -150px; top: 560px; }
+
+  .lockup { left: 0; right: 0; top: 176px; justify-content: center; gap: 34px; }
+  .lockup .mark { width: 92px; height: 92px; }
+  .lockup .org { font-size: 30px; }
+
+  .head { left: 120px; right: 120px; top: 404px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+  .head .big { margin-top: 26px; font-size: 128px; font-weight: 800; line-height: 0.95; letter-spacing: -0.03em; white-space: nowrap; }
+  .head .big .hl { text-shadow: 0 0 52px rgba(30, 227, 123, 0.30); }
+  .head .t-body { margin-top: 34px; font-size: 40px; max-width: 900px; text-wrap: balance; }
+
+  /* sponsor tile: white, because the Cheezious logo is made for light backgrounds */
+  .tile { left: 220px; top: 912px; width: 760px; height: 760px; background: #FFFFFF; border-radius: 26px;
+          display: grid; place-items: center; padding: 34px; }
+  .tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  .info { left: 120px; right: 120px; top: 1752px; display: flex; flex-direction: column; align-items: center; }
+  .date { font-family: var(--font-mono); font-size: 44px; font-weight: 700; white-space: nowrap; }
+  .date span { color: var(--mint); }
+  .info .pill { margin-top: 40px; }
+
+  /* QR card (mint), scaled up for reading distance: 11 px per module */
+  .qr { left: 345px; top: 2032px; width: 510px; background: var(--mint); color: var(--ink); border-radius: 26px;
+        padding: 30px 30px 34px; box-shadow: 0 0 60px rgba(30, 227, 123, 0.18); text-align: center; }
+  .qr img { display: block; width: 451px; height: 451px; margin: 0 auto; }
+  .qr .cap { margin-top: 10px; font-size: 32px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
+  .qr .link { margin-top: 10px; font-family: var(--font-mono); font-size: 25px; font-weight: 700; line-height: 1.3; }
+</style>
+</head>
+<body>
+<div class="poster deep">
+  <div class="texture"></div>
+  <div class="glow"></div>
+  <div class="cells"></div>
+
+  <!-- No official AWS logo file yet, so the lockup carries only our mark and name -->
+  <div class="abs lockup">
+    <img class="mark" src="../assets/asbg-myu-mark.svg" alt="">
+    <div class="org">AWS Student<br>Builder Group<span>MYU</span></div>
+  </div>
+
+  <div class="abs head">
+    <div class="eyebrow center t-label">AWS Ignition Day 2027 · Food sponsor</div>
+    <div class="big">Our official<br><span class="hl">food sponsor.</span></div>
+    <div class="t-body">Every builder eats well on the day, courtesy of <span class="strong">Cheezious</span>.</div>
+  </div>
+
+  <div class="abs tile">
+    <img src="../assets/cheezious-logo.png" alt="Cheezious">
+  </div>
+
+  <div class="abs info">
+    <div class="date">MON 4 JAN 2027 <span>//</span> 11:00 AM–2:00 PM</div>
+    <div class="pill">Muslim Youth University<span class="sep"></span>Islamabad</div>
+  </div>
+
+  <div class="abs qr">
+    <img id="qr" src="qr-meetup.svg" alt="QR code to the AWS SBG MYU Meetup page">
+    <div class="cap">Scan to join us</div>
+    <div class="link">meetup.com/aws-sbg-at-<br>muslim-youth-university</div>
+  </div>
+</div>
+<script>
+  // top corners: a stepped cluster on each side, like the Ignition Day posts
+  Cells.outline(0, 0, 2, 3);
+  Cells.outline(8, 0, 2, 3);
+  Cells.fill(0, 0, 1, 1, 'grad');
+  Cells.fill(1, 1, 1, 1, 'mint-600');
+  Cells.fill(0, 2, 1, 1, 'teal');
+  Cells.fill(9, 0, 1, 1, 'grad');
+  Cells.fill(8, 1, 1, 1, 'mint-600');
+  Cells.fill(9, 2, 1, 1, 'teal');
+  // single accents on the edges beside the tile
+  Cells.fill(0, 11, 1, 1, 'mint');
+  Cells.fill(9, 13, 1, 1, 'grad');
+  // bottom corners, partly behind the roll-up base
+  Cells.outline(0, 23, 2, 2);
+  Cells.outline(8, 23, 2, 2);
+  Cells.fill(0, 24, 1, 1, 'grad');
+  Cells.fill(9, 23, 1, 1, 'teal');
+</script>
+</body>
+</html>
