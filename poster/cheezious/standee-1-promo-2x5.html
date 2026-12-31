@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<link rel="stylesheet" href="../v2/tokens.css">
+<script src="../v2/cells.js"></script>
+<style>
+  /* CHEEZIOUS PROMO STANDEE 2:5 (roll-up), reusable at any event. No event details on purpose.
+     Canvas 1200 x 3000, module 120 px, grid 10 x 25, side margin 120 px, centred.
+     Roll-up hardware: content stays below y 150 (top rail) and above y 2760 (base cassette).
+     Cells may run into both bands. */
+  .poster { --w: 1200px; --h: 3000px; --m: 120px; --s: 1.25; --tx: 50%; --ty: 46%; }
+  .glow { width: 1600px; height: 1600px; left: -200px; top: 700px; }
+
+  /* small credit at the top: "Official food sponsor of" + our mark and name */
+  .credit { left: 0; right: 0; top: 232px; display: flex; flex-direction: column; align-items: center; }
+  .credit .k { font-size: 24px; font-weight: 600; letter-spacing: 0.2em; text-transform: uppercase; color: var(--text-3); }
+  .credit .lockup { margin-top: 30px; gap: 26px; }
+  .credit .lockup .mark { width: 72px; height: 72px; }
+  .credit .lockup .org { font-size: 24px; }
+
+  .hook { left: 120px; right: 120px; top: 640px; text-align: center; }
+  .hook .big { font-size: 136px; font-weight: 800; line-height: 0.95; letter-spacing: -0.03em; white-space: nowrap; }
+  .hook .big .hl { text-shadow: 0 0 54px rgba(30, 227, 123, 0.30); }
+
+  /* the hero: Cheezious logo on white, because it is made for light backgrounds */
+  .tile { left: 150px; top: 1004px; width: 900px; height: 900px; background: #FFFFFF; border-radius: 30px;
+          display: grid; place-items: center; padding: 40px; }
+  .tile img { width: 100%; height: 100%; object-fit: contain; display: block; }
+
+  /* socials as a centred meta strip */
+  .socials { left: 150px; right: 150px; top: 2028px; display: flex; justify-content: center; gap: 96px;
+             padding: 28px 0; border-top: 1.5px solid var(--line-divider); border-bottom: 1.5px solid var(--line-divider); }
+  .socials > div { display: flex; flex-direction: column; align-items: center; gap: 10px; }
+  .socials .k { font-family: var(--font-mono); font-size: 26px; color: var(--text-3); letter-spacing: 0.1em; text-transform: uppercase; }
+  .socials .v { font-family: var(--font-mono); font-size: 40px; font-weight: 700; white-space: nowrap; }
+
+  /* ends with an action */
+  .cta { left: 150px; right: 150px; top: 2262px; height: 124px; padding: 0 46px; }
+  .cta b { font-size: 48px; }
+  .cta span { font-size: 40px; }
+</style>
+</head>
+<body>
+<div class="poster deep">
+  <div class="texture"></div>
+  <div class="glow"></div>
+  <div class="cells"></div>
+
+  <div class="abs credit">
+    <div class="k">Official food sponsor of</div>
+    <div class="lockup">
+      <img class="mark" src="../assets/asbg-myu-mark.svg" alt="">
+      <div class="org">AWS Student<br>Builder Group<span>MYU</span></div>
+    </div>
+  </div>
+
+  <div class="abs hook">
+    <div class="big">Fuelled by<br><span class="hl">Cheezious.</span></div>
+  </div>
+
+  <div class="abs tile">
+    <img src="../assets/cheezious-logo.png" alt="Cheezious">
+  </div>
+
+  <div class="abs socials">
+    <div><span class="k">Instagram</span><span class="v">@cheeziouspakistan</span></div>
+    <div><span class="k">Facebook</span><span class="v">/Cheezious</span></div>
+  </div>
+
+  <div class="abs cta"><b>Order now</b><span>cheezious.com</span></div>
+</div>
+<script>
+  // top corners: stepped clusters, like the Ignition Day posts
+  Cells.outline(0, 0, 2, 3);
+  Cells.outline(8, 0, 2, 3);
+  Cells.fill(0, 0, 1, 1, 'grad');
+  Cells.fill(1, 1, 1, 1, 'mint-600');
+  Cells.fill(0, 2, 1, 1, 'teal');
+  Cells.fill(9, 0, 1, 1, 'grad');
+  Cells.fill(8, 1, 1, 1, 'mint-600');
+  Cells.fill(9, 2, 1, 1, 'teal');
+  // bottom corners: mirrored clusters, partly behind the roll-up base
+  Cells.outline(0, 22, 2, 3);
+  Cells.outline(8, 22, 2, 3);
+  Cells.fill(0, 22, 1, 1, 'teal');
+  Cells.fill(1, 23, 1, 1, 'mint-600');
+  Cells.fill(0, 24, 1, 1, 'grad');
+  Cells.fill(9, 24, 1, 1, 'grad');
+</script>
+</body>
+</html>
