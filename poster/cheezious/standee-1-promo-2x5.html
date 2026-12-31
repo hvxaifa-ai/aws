@@ -39,10 +39,10 @@
   .ways .v { font-family: var(--font-mono); font-size: 34px; font-weight: 700; white-space: nowrap; }
 
   .qr { left: 690px; top: 1950px; width: 360px; height: 452px; background: var(--mint); color: var(--ink); border-radius: 26px;
-        padding: 24px 24px 26px; box-shadow: 0 0 60px rgba(30, 227, 123, 0.18); text-align: center; }
+        padding: 24px 24px 26px; box-shadow: 0 0 60px rgba(30, 227, 123, 0.18); text-align: center;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; }
   .qr img { display: block; width: 312px; height: 312px; }
-  .qr .cap { margin-top: 12px; font-size: 27px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
-  .qr .sub { margin-top: 8px; font-size: 22px; font-weight: 600; }
+  .qr .cap { margin-top: 18px; font-size: 30px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; }
 
   /* ends with the most direct action: call */
   .cta { left: 150px; right: 150px; top: 2486px; height: 124px; padding: 0 40px; }
@@ -80,9 +80,8 @@
   </div>
 
   <div class="abs qr">
-    <img id="qr" src="qr-app.svg" alt="QR code to the Cheezious app">
+    <img id="qr" src="qr-cheezious-app.svg" alt="QR code to cheezious.com/app">
     <div class="cap">Get the app</div>
-    <div class="sub">iPhone and Android</div>
   </div>
 
   <div class="abs cta"><b><span class="px-icon" data-icon="phone"></span>Call to order</b><span>051 111 44 66 99</span></div>
