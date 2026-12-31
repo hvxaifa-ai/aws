@@ -1,6 +1,6 @@
 # Cheezious promotional standee, Cheezious brand style
 
-A reusable 24 × 60 in roll-up standee that advertises Cheezious only. It contains no event, university, date, venue or AWS SBG MYU branding, so it can stand at any event Cheezious sponsors.
+A reusable 24 × 60 in X-banner standee that advertises Cheezious only. It contains no event, university, date, venue or AWS SBG MYU branding, so it can stand at any event Cheezious sponsors.
 
 This folder is separate from `poster/cheezious/`, which holds the version in the AWS SBG MYU design language.
 
@@ -12,10 +12,20 @@ This folder is separate from `poster/cheezious/`, which holds the version in the
 | `cheezious-standee-24x60in-trim.pdf` | The same artwork cropped to the exact 24 × 60 in trim, for printers who add their own bleed |
 | `cheezious-standee-print-150dpi.png` | 3675 × 9075 px PNG (150 dpi at 24.5 × 60.5 in), for printers who want an image |
 | `cheezious-standee-preview.png` | Small preview |
-| `cheezious-standee-mockup.png` | Studio mockup on a roll-up stand (supplementary) |
+| `cheezious-standee-mockup.png` | Studio mockup on an X-banner stand (supplementary) |
 | `standee-cheezious-2x5.html` + `brand.css` | Editable source. Render with the commands at the end |
 | `qr-cheezious-app.svg` | The QR code (vector) |
 | `mockup.html` | Source of the mockup |
+
+## Reference: Cheezious's own event standees
+
+Two photos of real Cheezious X-banners (shared by the group) show one fixed template:
+- the flat brown logo at the top centre on yellow;
+- a campaign message in the middle;
+- a white melting-cheese footer;
+- "111 44 66 99" and "www.cheezious.com" in orange-red and brown, with app store badges on one of them.
+
+This standee keeps that structure and the footer shape. It replaces their plain contact lines with a QR code, a call bar and links, at the group's request.
 
 ## Brand research summary
 
@@ -42,7 +52,7 @@ Sources checked on 31 Dec 2026: cheezious.com (rendered in a browser, with its s
 
 | Direction | Brand authenticity | Impact | Readability | Print quality today | Verdict |
 |---|---|---|---|---|---|
-| **A. Yellow standee, modernised:** big illustrated logo, the brand line in sticker lettering, a cheese wave into a white ordering footer | High. It follows the existing Cheezious standee and the site's wave motif | High | High | **Fully vector** | **Chosen** |
+| **A. Yellow standee, modernised:** big illustrated logo, the brand line in sticker lettering, Cheezious's melting-cheese footer holding the ordering details | High. It follows Cheezious's own event standees (logo on yellow, slogan, white melting-cheese footer) | High | High | **Fully vector** | **Chosen** |
 | B. Photography-led: a hero pizza or burger photo over a yellow wave | High. It matches the site's campaign tiles | Highest appetite appeal | High | **Blocked.** No official product photo larger than 900 px is publicly available. The tiles are 348 px and the campaign image is 900 px, so they would blur at standee size | Do this once Cheezious sends official high-resolution product cutouts |
 | C. Orange ribbon creative from the app store screenshots | Medium. It is campaign-specific | High | Lower: orange text on yellow measures about 2.6:1 | Vector | Rejected. A test with an orange ribbon behind the headline looked busy and reduced contrast |
 
@@ -74,10 +84,11 @@ Sources checked on 31 Dec 2026: cheezious.com (rendered in a browser, with its s
 
 - **Size and scale:** 24 × 60 in trim. The source works at 50 px per inch.
 - **Bleed:** 0.25 in on every side, included in the bleed PDF. If the printer wants more, the background is easy to extend.
+- **Stand:** X-banner, hung by eyelets in the four corners, the same type as Cheezious's own event standees. Ask the printer to add the four eyelets.
 - **Safe area:**
-  - Text stays at least 1.5 in from the sides.
-  - Nothing important sits in the top 2.4 in, which the top rail covers.
-  - Nothing important sits in the bottom 4.4 in, which the base cassette hides.
+  - Text stays at least 1.5 in from the sides and 3 in from the top and bottom.
+  - A 3 × 3 in square in every corner holds nothing but background, so the eyelets and hooks never cover content.
+  - Nothing is hidden on an X-banner, so the layout uses the full height.
 - **Colour:** the files are RGB, which most large-format printers convert in their own software. Approximate CMYK values with the PSO Coated v3 profile:
   - Yellow `#FEDC00` ≈ C1 M9 Y93 K1
   - Orange `#F15B25` ≈ C0 M76 Y98 K0
@@ -87,7 +98,7 @@ Sources checked on 31 Dec 2026: cheezious.com (rendered in a browser, with its s
 ## Still needed from Cheezious or the group
 
 1. **Official high-resolution food photography** (cutout PNGs or PSDs of a signature pizza or burger), if you want the photography-led version (direction B).
-2. **Reference A**, the photo of the existing Cheezious standee. It was mentioned in the brief but isn't in the repo. This design follows its description.
+2. **Photos of Cheezious's own event standees.** The group shared two (the "spreading cheezy khushiyan" standee and a World Food Day standee). The melting-cheese footer follows them. Add the photos to `references/` to keep them with the project.
 3. **The official Instagram glyph.** Meta requires written permission to use the Instagram logo in print larger than A4, so the standee uses a neutral "@" icon with the word "Instagram". If Cheezious has, or gets, permission, the official white glyph can replace the "@" icon.
 4. **Cheezious marketing approval** of the copy, logo version and QR target before printing.
 5. **The printer's bleed and file requirements.**

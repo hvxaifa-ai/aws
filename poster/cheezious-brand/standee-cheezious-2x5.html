@@ -4,12 +4,13 @@
 <meta charset="utf-8">
 <link rel="stylesheet" href="brand.css">
 <style>
-  /* CHEEZIOUS PROMOTIONAL STANDEE, 24 x 60 in roll-up (2:5), reusable, no event details.
+  /* CHEEZIOUS PROMOTIONAL STANDEE, 24 x 60 in X-banner (2:5), reusable, no event details.
      Scale: 50 CSS px = 1 inch. Canvas includes 0.25 in bleed on every side:
      canvas 1225 x 3025 px = 24.5 x 60.5 in; trim box starts at (12.5, 12.5) and is 1200 x 3000.
      All positions below are written as trim coordinates + var(--b).
-     Safe area: 75 px (1.5 in) from trim sides, below trim y 120 (top rail),
-     above trim y 2780 (roll-up base hides roughly the bottom 4 in). */
+     X-banner: hung by eyelets in the four corners and nothing is hidden, so the layout uses the full height.
+     Safe area: 75 px (1.5 in) from trim sides, 150 px (3 in) from top and bottom,
+     and a 150 x 150 px (3 x 3 in) clear square in every corner for the eyelets and hooks. */
   .poster { position: relative; overflow: hidden; width: 1225px; height: 3025px; --b: 12.5px;
             background: var(--cz-yellow); font-family: var(--font-sans); color: var(--cz-brown); }
 
@@ -18,15 +19,15 @@
            background: radial-gradient(ellipse 50% 50% at 50% 50%, rgba(255, 244, 150, 0.95) 0%, rgba(255, 233, 74, 0.55) 40%, rgba(254, 220, 0, 0) 72%); }
   .contours { position: absolute; inset: 0; }
 
-  /* the melted-cheese wave into the white footer */
+  /* the melting-cheese footer, after Cheezious's own event standees: white lobes rising into the yellow */
   .wave { position: absolute; inset: 0; }
 
   /* --- TOP: the official logo, big --- */
-  .logo { left: calc(var(--b) + 132px); top: calc(var(--b) + 150px); width: 936px; height: 740px; }
+  .logo { left: calc(var(--b) + 132px); top: calc(var(--b) + 168px); width: 936px; height: 740px; }
   .logo img { width: 100%; height: 100%; object-fit: contain; display: block; }
 
   /* --- MIDDLE: the brand line --- */
-  .line { left: calc(var(--b) + 75px); right: calc(var(--b) + 75px); top: calc(var(--b) + 968px); text-align: center;
+  .line { left: calc(var(--b) + 75px); right: calc(var(--b) + 75px); top: calc(var(--b) + 996px); text-align: center;
           font-family: var(--font-display); color: var(--cz-brown); line-height: 0.9; }
   .line .l1 { font-size: 128px; font-weight: 600; letter-spacing: -0.01em; }
   .line .l2 { font-size: 252px; font-weight: 700; letter-spacing: -0.02em; margin-top: 6px; color: #fff;
@@ -39,7 +40,7 @@
   .line svg.squiggle { position: absolute; left: 2%; right: 2%; width: 96%; bottom: -60px; height: 50px; overflow: visible; }
 
   /* --- BOTTOM: how to order --- */
-  .app { left: calc(var(--b) + 75px); right: calc(var(--b) + 75px); top: calc(var(--b) + 2000px); height: 420px;
+  .app { left: calc(var(--b) + 75px); right: calc(var(--b) + 75px); top: calc(var(--b) + 2058px); height: 420px;
          display: flex; align-items: center; gap: 50px; }
   .qr { width: 420px; height: 420px; flex: none; background: #fff; border: 10px solid var(--cz-brown); border-radius: 36px; padding: 10px; }
   .qr img { display: block; width: 100%; height: 100%; }
@@ -48,7 +49,7 @@
   .app .v { font-weight: 900; font-size: 84px; line-height: 0.95; letter-spacing: -0.02em; text-transform: uppercase; }
   .app .tap { font-family: var(--font-display); font-weight: 600; font-size: 44px; margin-top: 12px; }
 
-  .call { left: calc(var(--b) + 75px); right: calc(var(--b) + 75px); top: calc(var(--b) + 2486px); height: 160px;
+  .call { left: calc(var(--b) + 75px); right: calc(var(--b) + 75px); top: calc(var(--b) + 2550px); height: 160px;
           background: var(--cz-brown); color: var(--cz-yellow); border-radius: 80px;
           display: flex; align-items: center; gap: 34px; padding: 0 56px 0 22px; }
   .call .ic { width: 116px; height: 116px; border-radius: 50%; background: var(--cz-yellow); color: var(--cz-brown); flex: none;
@@ -58,7 +59,7 @@
   .call .k { font-weight: 800; font-size: 34px; letter-spacing: 0.12em; text-transform: uppercase; }
   .call .v { font-weight: 800; font-size: 78px; line-height: 1; letter-spacing: 0.01em; white-space: nowrap; color: #fff; }
 
-  .links { left: calc(var(--b) + 75px); right: calc(var(--b) + 75px); top: calc(var(--b) + 2690px);
+  .links { left: calc(var(--b) + 75px); right: calc(var(--b) + 75px); top: calc(var(--b) + 2760px);
            display: flex; justify-content: space-between; }
   .links > div { display: flex; align-items: center; gap: 22px; }
   .links .ic { width: 84px; height: 84px; border-radius: 50%; background: var(--cz-orange); color: #fff; display: grid; place-items: center; flex: none; }
@@ -81,9 +82,13 @@
     </g>
   </svg>
   <svg class="wave" viewBox="0 0 1225 3025" preserveAspectRatio="none" aria-hidden="true">
-    <!-- orange layer peeking above the white: the edge of the melted cheese -->
-    <path fill="#F15B25" d="M0 1810 C 120 1760, 200 1865, 330 1840 C 450 1818, 470 1920, 600 1900 C 740 1878, 760 1790, 900 1810 C 1030 1828, 1090 1900, 1225 1850 L1225 3025 L0 3025 Z"/>
-    <path fill="#FFFFFF" d="M0 1850 C 120 1800, 200 1905, 330 1880 C 450 1858, 470 1960, 600 1940 C 740 1918, 760 1830, 900 1850 C 1030 1868, 1090 1940, 1225 1890 L1225 3025 L0 3025 Z"/>
+    <path fill="#FFFFFF" d="M0 1985 C 0 1905, 70 1858, 160 1858 C 250 1858, 292 1918, 318 1958 C 336 1986, 372 2000, 404 1978
+      C 436 1956, 452 1906, 520 1904 C 588 1902, 612 1958, 648 1982 C 684 2006, 724 1994, 748 1962
+      C 776 1924, 806 1884, 872 1884 C 942 1884, 962 1940, 996 1964 C 1030 1988, 1064 1976, 1088 1942
+      C 1114 1904, 1156 1880, 1225 1882 L1225 3025 L0 3025 Z"/>
+    <circle fill="#FFFFFF" cx="404" cy="1930" r="15"/>
+    <circle fill="#FFFFFF" cx="750" cy="1914" r="12"/>
+    <circle fill="#FFFFFF" cx="1090" cy="1896" r="10"/>
   </svg>
 
   <div class="abs logo"><img src="../assets/cheezious-logo-web.svg" alt="Cheezious"></div>
